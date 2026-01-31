@@ -1,0 +1,31 @@
+class Download extends Thread {
+    String file;
+
+
+    Download(String file) {
+        this.file = file;
+    }
+
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(file + " downloading... " + (i * 20) + "%");
+            try {
+                Thread.sleep(500);
+            } catch (Exception e) {}
+        }
+        System.out.println(file + " download completed");
+    }
+
+
+    public static void main(String[] args) {
+        Download d1 = new Download("File A");
+        Download d2 = new Download("File B");
+        Download d3 = new Download("File C");
+
+
+        d1.start();
+        d2.start();
+        d3.start();
+    }
+}

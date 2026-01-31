@@ -1,0 +1,37 @@
+interface GasolineEngine {
+    void refuel();
+}
+
+
+interface ElectricMotor {
+    void recharge();
+}
+
+
+class HybridCar implements GasolineEngine, ElectricMotor {
+
+
+    public void refuel() {
+        System.out.println("Refueling gasoline tank...");
+    }
+
+
+    public void recharge() {
+        System.out.println("Recharging electric battery...");
+    }
+
+
+    public void drive() {
+        System.out.println("Hybrid car is driving...");
+    }
+}
+
+
+public class TechAutoSystem {
+    public static void main(String[] args) {
+        HybridCar car = new HybridCar();
+        car.refuel();
+        car.recharge();
+        car.drive();
+    }
+}
